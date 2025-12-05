@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours des actions</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script defer src="/js/stocks.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<main
+        class="container"
+        id="app"
+        x-data="stocksData()"
+        x-init="init()"
+>
+
+    <header>
+        <nav>
+            <ul>
+                <li><strong>Cours des actions</strong></li>
+            </ul>
+            <ul>
+                <li>
+                    <a href="/accounts" role="button" class="outline">
+                        ← Mes comptes
+                    </a>
+                </li>
+                <li>
+                    <a href="/" role="button" class="outline">
+                        Liste des clients
+                    </a>
+                </li>
+                <li>
+                    <button @click="logout()" class="outline secondary">
+                        Déconnexion
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div x-show="loading" aria-busy="true">
+        Chargement des actions…
+    </div>
+
+    <div x-show="error" class="alert-error">
+        <p x-text="error"></p>
+    </div>
+
+    <div x-show="successMessage" class="alert-success">
+        <p x-text="successMessage"></p>
+    </div>
+
+    <article x-show="!loading && !error && stocks.length > 0">
+        <header>
+            <h2>Liste des actions</h2>
+        </header>
+
+        <figure>
+            <table role="grid">
+                <thead>
+                <tr>
+                    <th scope="col">Symbole</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Code ISIN</th>
+                    <th scope="col">Prix</th>
+                    <th scope="col">Dernière mise à jour</th>
+                </tr>
+                </thead>
+                <tbody>
+                <template x-for="stock in stocks" :key="stock.id">
+                    <tr>
+                        <td>
+                            <strong x-text="stock.symbol"></strong>
+                        </td>
+                        <td x-text="stock.name"></td>
+                        <td>
+                            <code x-text="stock.isin"></code>
+                        </td>
+                        <td x-text="formatPrice(stock.price)"></td>
+                        <td x-text="formatDate(stock.updatedAt)"></td>
+                    </tr>
+                </template>
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <article x-show="!loading && !error && stocks.length === 0">
+        <p>Aucune action enregistrée. Ajoutez-en une ci-dessous !</p>
+    </article>
+
+    <article>
+        <header>
+            <h2>Ajouter une nouvelle action</h2>
+        </header>
+
+        <form @submit.prevent="createStock()">
+            <div class="grid">
+                <label>
+                    Symbole *
+                    <input
+                            type="text"
+                            x-model="newStock.symbol"
+                            required
+                            placeholder="Ex: AAPL, GOOG, TSLA"
+                            :disabled="submitting"
+                            maxlength="50"
+                    >
+                    <small>Maximum 50 caractères</small>
+                </label>
+
+                <label>
+                    Code ISIN *
+                    <input
+                            type="text"
+                            x-model="newStock.isin"
+                            required
+                            placeholder="Ex: US02079K3059"
+                            :disabled="submitting"
+                            maxlength="12"
+                    >
+                    <small>12 caractères exactement</small>
+                </label>
+            </div>
+
+            <label>
+                Nom de l'entreprise *
+                <input
+                        type="text"
+                        x-model="newStock.name"
+                        required
+                        placeholder="Ex: Apple Inc., Alphabet Inc."
+                        :disabled="submitting"
+                        maxlength="100"
+                >
+                <small>Maximum 100 caractères</small>
+            </label>
+
+            <div class="grid">
+                <label>
+                    Prix (en centimes) *
+                    <input
+                            type="number"
+                            x-model="newStock.price"
+                            required
+                            min="1"
+                            step="1"
+                            placeholder="Ex: 15000 (pour 150,00 €)"
+                            :disabled="submitting"
+                    >
+                    <small>1 euro = 100 centimes (doit être > 0)</small>
+                </label>
+
+                <label>
+                    Date et heure de relevé *
+                    <input
+                            type="datetime-local"
+                            x-model="newStock.updatedAt"
+                            required
+                            :disabled="submitting"
+                    >
+                    <small>Date du relevé du prix</small>
+                </label>
+            </div>
+
+            <button
+                    type="submit"
+                    :aria-busy="submitting"
+                    :disabled="submitting"
+            >
+                <span x-show="!submitting">Ajouter l'action</span>
+                <span x-show="submitting">Ajout en cours...</span>
+            </button>
+        </form>
+    </article>
+
+</main>
+
+</body>
+</html>

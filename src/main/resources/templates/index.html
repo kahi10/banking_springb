@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des clients</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script src="/js/app.js" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<main class="container" x-data="clientsData()" x-init="init()">
+
+    <header>
+        <nav>
+            <ul>
+                <li><strong>Gestion bancaire</strong></li>
+            </ul>
+            <ul>
+                <li>
+                    <a href="/stocks" role="button" class="outline">
+                        Actions
+                    </a>
+                </li>
+                <li>
+                    <a href="/accounts" role="button" class="outline">
+                        Mes comptes
+                    </a>
+                </li>
+                <li>
+                    <button @click="logout()" class="outline secondary">
+                        Déconnexion
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <hgroup>
+        <h1>Liste des clients</h1>
+        <p>Parcourez tous les clients de la banque</p>
+    </hgroup>
+
+    <article x-show="!loading && !error && clients.length > 0">
+        <label>
+            <input
+                    type="search"
+                    x-model="searchQuery"
+                    placeholder="Rechercher un client (nom ou prénom)..."
+                    @input="filterClients()"
+            >
+        </label>
+    </article>
+
+    <div x-show="loading" aria-busy="true">
+        Chargement des clients…
+    </div>
+
+    <div x-show="error" class="alert-error">
+        <p x-text="error"></p>
+    </div>
+
+    <article x-show="!loading && !error && clients.length === 0">
+        <p>Aucun client trouvé dans la base de données.</p>
+    </article>
+
+    <article x-show="!loading && !error && clients.length > 0 && filteredClients.length === 0">
+        <p>Aucun client ne correspond à votre recherche.</p>
+    </article>
+
+    <article x-show="!loading && !error && filteredClients.length > 0">
+        <header>
+            <h2>
+                Clients
+                <span x-show="searchQuery" x-text="`(${filteredClients.length} résultat${filteredClients.length > 1 ? 's' : ''})`"></span>
+                <span x-show="!searchQuery" x-text="`(${clients.length})`"></span>
+            </h2>
+        </header>
+
+        <figure>
+            <table role="grid">
+                <thead>
+                <tr>
+                    <th scope="col">Prénom</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <template x-for="client in filteredClients" :key="client.id">
+                    <tr>
+                        <td x-text="client.firstName"></td>
+                        <td x-text="client.lastName"></td>
+                        <td>
+                            <a
+                                    x-show="isCurrentClient(client.id)"
+                                    href="/accounts"
+                                    role="button"
+                                    class="outline"
+                            >
+                                Voir mes comptes →
+                            </a>
+
+                            <span
+                                    x-show="!isCurrentClient(client.id)"
+                                    class="disabled-action"
+                            >
+                                ✕
+                            </span>
+                        </td>
+                    </tr>
+                </template>
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+</main>
+
+</body>
+</html>

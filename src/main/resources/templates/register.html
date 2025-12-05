@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script src="/js/auth.js" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<main class="container" x-data="registerData()" x-init="checkAlreadyLoggedIn()">
+
+    <article class="auth-container">
+        <header>
+            <hgroup>
+                <h1>Inscription</h1>
+                <p>Créez votre compte bancaire</p>
+            </hgroup>
+        </header>
+
+        <div x-show="error" class="alert-error">
+            <p x-text="error"></p>
+        </div>
+
+        <form @submit.prevent="register()">
+            <label>
+                Identifiant *
+                <input
+                        type="text"
+                        x-model="userData.login"
+                        required
+                        placeholder="Choisissez un identifiant"
+                        :disabled="submitting"
+                        autocomplete="username"
+                >
+            </label>
+
+            <div class="grid">
+                <label>
+                    Prénom *
+                    <input
+                            type="text"
+                            x-model="userData.firstName"
+                            required
+                            placeholder="Votre prénom"
+                            :disabled="submitting"
+                            autocomplete="given-name"
+                    >
+                </label>
+
+                <label>
+                    Nom *
+                    <input
+                            type="text"
+                            x-model="userData.lastName"
+                            required
+                            placeholder="Votre nom"
+                            :disabled="submitting"
+                            autocomplete="family-name"
+                    >
+                </label>
+            </div>
+
+            <label>
+                Mot de passe *
+                <input
+                        type="password"
+                        x-model="userData.password"
+                        required
+                        placeholder="Choisissez un mot de passe"
+                        :disabled="submitting"
+                        autocomplete="new-password"
+                >
+            </label>
+
+            <label>
+                Confirmer le mot de passe *
+                <input
+                        type="password"
+                        x-model="userData.confirmPassword"
+                        required
+                        placeholder="Confirmez votre mot de passe"
+                        :disabled="submitting"
+                        autocomplete="new-password"
+                >
+            </label>
+
+            <button
+                    type="submit"
+                    :aria-busy="submitting"
+                    :disabled="submitting"
+            >
+                <span x-show="!submitting">Créer mon compte</span>
+                <span x-show="submitting">Création en cours...</span>
+            </button>
+        </form>
+
+        <footer>
+            <p>
+                Déjà un compte ?
+                <a href="/login">Se connecter</a>
+            </p>
+        </footer>
+    </article>
+
+</main>
+
+</body>
+</html>

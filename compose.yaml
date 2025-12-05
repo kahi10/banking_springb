@@ -1,0 +1,16 @@
+# compose.yaml
+services:
+  database:
+    image: postgres:15.2
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_DB: bankingdb
+      POSTGRES_PASSWORD: demo123
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8090:8080"

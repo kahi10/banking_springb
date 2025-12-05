@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comptes du client</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script defer src="/js/accounts.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<main
+        class="container"
+        id="app"
+        x-data="accountsData()"
+        x-init="init()"
+>
+
+    <header>
+        <nav>
+            <ul>
+                <li><strong>Mes comptes bancaires</strong></li>
+            </ul>
+            <ul>
+                <li>
+                    <a href="/stocks" role="button" class="outline">
+                        Actions
+                    </a>
+                </li>
+                <li>
+                    <a href="/" role="button" class="outline">
+                        ← Liste des clients
+                    </a>
+                </li>
+                <li>
+                    <button @click="logout()" class="outline secondary">
+                        Déconnexion
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div x-show="loading" aria-busy="true">
+        Chargement des comptes…
+    </div>
+
+    <div x-show="error" class="alert-error">
+        <p x-text="error"></p>
+    </div>
+
+    <div x-show="successMessage" class="alert-success">
+        <p x-text="successMessage"></p>
+    </div>
+
+    <article x-show="!loading && !error && accounts.length > 0">
+        <header>
+            <h2>Liste des comptes</h2>
+        </header>
+
+        <figure>
+            <table role="grid">
+                <thead>
+                <tr>
+                    <th scope="col">Nom du compte</th>
+                    <th scope="col">Type du compte</th>
+                    <th scope="col">Solde</th>
+                </tr>
+                </thead>
+                <tbody>
+                <template x-for="account in accounts" :key="account.id">
+                    <tr>
+                        <td x-text="account.name"></td>
+                        <td>
+                            <span x-text="account.type" class="badge"></span>
+                        </td>
+                        <td x-text="formatAmount(account.amountCents)"></td>
+                    </tr>
+                </template>
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <article x-show="!loading && !error && accounts.length === 0">
+        <p>Vous n'avez aucun compte bancaire. Créez-en un ci-dessous !</p>
+    </article>
+
+    <article>
+        <header>
+            <h2>Créer un nouveau compte</h2>
+        </header>
+
+        <form @submit.prevent="createAccount()">
+            <label>
+                Nom du compte *
+                <input
+                        type="text"
+                        x-model="newAccount.name"
+                        required
+                        placeholder="Ex: Mon compte courant"
+                        :disabled="submitting"
+                >
+            </label>
+
+            <label>
+                Type de compte *
+                <select x-model="newAccount.type" required :disabled="submitting">
+                    <option value="COMPTE_COURANT">Compte Courant</option>
+                    <option value="LIVRET_A">Livret A</option>
+                    <option value="LDD">Livret de Développement Durable (LDD)</option>
+                    <option value="PEA">Plan d'Épargne en Actions (PEA)</option>
+                    <option value="CTO">Compte-Titres Ordinaire (CTO)</option>
+                    <option value="PEL">Plan d'Épargne Logement (PEL)</option>
+                </select>
+            </label>
+
+            <label>
+                Solde initial (en centimes) *
+                <input
+                        type="number"
+                        x-model="newAccount.amountCents"
+                        required
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                        :disabled="submitting"
+                >
+                <small>1 euro = 100 centimes</small>
+            </label>
+
+            <button
+                    type="submit"
+                    :aria-busy="submitting"
+                    :disabled="submitting"
+            >
+                <span x-show="!submitting">Créer le compte</span>
+                <span x-show="submitting">Création en cours...</span>
+            </button>
+        </form>
+    </article>
+
+</main>
+
+</body>
+</html>

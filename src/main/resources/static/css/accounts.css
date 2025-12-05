@@ -1,0 +1,118 @@
+/* ============================================
+Variables de couleurs
+============================================ */
+:root {
+    --primary: #4CAF50;
+    --primary-hover: #45a049;
+    --error-color: #f44336;
+    --success-color: #4CAF50;
+}
+
+/* ============================================
+Alertes
+============================================ */
+.alert-error {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #ffebee;
+    border-left: 4px solid var(--error-color);
+    border-radius: 0.25rem;
+}
+
+.alert-error p {
+    margin: 0;
+    color: var(--error-color);
+    font-weight: 500;
+}
+
+.alert-success {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #e8f5e9;
+    border-left: 4px solid var(--success-color);
+    border-radius: 0.25rem;
+    animation: slideDown 0.3s ease-out;
+}
+
+.alert-success p {
+    margin: 0;
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+ Badge pour le type de compte
+============================================ */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+/* ============================================
+Tableau
+============================================ */
+table[role="grid"] {
+    margin-bottom: 0;
+}
+
+table[role="grid"] tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+table[role="grid"] tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* ============================================
+Articles
+============================================ */
+article {
+    margin-bottom: 2rem;
+}
+
+/* ============================================
+Responsive
+============================================ */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    table {
+        font-size: 0.875rem;
+    }
+}
+
+/* ============================================
+ Bouton de soumission
+============================================ */
+button[type="submit"][aria-busy="true"] {
+    pointer-events: none;
+}
+
+/* ============================================
+Labels
+============================================ */
+label small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted-color);
+    font-style: italic;
+}

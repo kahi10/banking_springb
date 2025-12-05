@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script src="/js/auth.js" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<main class="container" x-data="loginData()" x-init="checkAlreadyLoggedIn()">
+
+    <article class="auth-container">
+        <header>
+            <hgroup>
+                <h1>Connexion</h1>
+                <p>Accédez à votre espace bancaire</p>
+            </hgroup>
+        </header>
+
+        <div x-show="error" class="alert-error">
+            <p x-text="error"></p>
+        </div>
+
+        <form @submit.prevent="login()">
+            <label>
+                Identifiant *
+                <input
+                        type="text"
+                        x-model="credentials.login"
+                        required
+                        placeholder="Votre identifiant"
+                        :disabled="submitting"
+                        autocomplete="username"
+                >
+            </label>
+
+            <label>
+                Mot de passe *
+                <input
+                        type="password"
+                        x-model="credentials.password"
+                        required
+                        placeholder="Votre mot de passe"
+                        :disabled="submitting"
+                        autocomplete="current-password"
+                >
+            </label>
+
+            <button
+                    type="submit"
+                    :aria-busy="submitting"
+                    :disabled="submitting"
+            >
+                <span x-show="!submitting">Se connecter</span>
+                <span x-show="submitting">Connexion en cours...</span>
+            </button>
+        </form>
+
+        <footer>
+            <p>
+                Pas encore de compte ?
+                <a href="/register">Créer un compte</a>
+            </p>
+        </footer>
+    </article>
+
+</main>
+
+</body>
+</html>
